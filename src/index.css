@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #0B0F19;
+  --color-studio-card: #121826;
+  --color-studio-copper: #D96B38;
+  --color-studio-cobalt: #2B4CFF;
+  --color-studio-emerald: #10B981;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Roboto", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: #0B0F19;
+    color: #F8FAFC;
+    font-family: "Roboto", system-ui, -apple-system, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(43, 76, 255, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 85% -15%, rgba(217, 107, 56, 0.12), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 50% 105%, rgba(16, 185, 129, 0.08), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+.studio-card {
+  background-color: #121826;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.checkerboard-bg {
+  background-color: #1E293B;
+  background-image:
+    linear-gradient(45deg, #334155 25%, transparent 25%),
+    linear-gradient(-45deg, #334155 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #334155 75%),
+    linear-gradient(-45deg, transparent 75%, #334155 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+/* Custom subtle studio range slider */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #D96B38;
+  border: 2px solid #F8FAFC;
+  margin-top: -5px;
+  box-shadow: 0 0 10px rgba(217, 107, 56, 0.45);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #D96B38;
+  border: 2px solid #F8FAFC;
+  box-shadow: 0 0 10px rgba(217, 107, 56, 0.45);
+}
